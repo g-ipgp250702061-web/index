@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misi Agen Bijak: Kamera Pintar!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #1e0b36, #4c1a57);
+            color: #ffffff;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.5rem;
+            color: #00ffcc;
+            text-shadow: 3px 3px #ff007f;
+            margin-bottom: 5px;
+            animation: bounce 2s infinite;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #ffeb3b;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        /* Peta Laluan Misi */
+        .map-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 30px;
+            border: 4px dashed #ff007f;
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.5);
+        }
+
+        .grid-missions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 25px;
+            justify-items: center;
+            align-items: center;
+        }
+
+        /* Kad Misi (Butang) */
+        .mission-card {
+            background: #2a1b4e;
+            border: 3px solid #00ffcc;
+            border-radius: 20px;
+            width: 140px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .mission-card:hover {
+            transform: scale(1.1) rotate(2deg);
+            box-shadow: 0 0 20px #00ffcc;
+            background: #00ffcc;
+            color: #1e0b36;
+        }
+
+        .mission-card:hover .badge {
+            background: #ff007f;
+            color: white;
+        }
+
+        .badge {
+            background: #ff007f;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .mission-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .emoji {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* Popup Box (Modal) */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: #ffffff;
+            color: #333333;
+            padding: 30px;
+            border-radius: 25px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+            border: 5px solid #ffeb3b;
+            box-shadow: 0 10px 30px rgba(255, 235, 59, 0.5);
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal h2 {
+            font-family: 'Fredoka One', cursive;
+            color: #4c1a57;
+            margin-top: 0;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #ff007f;
+            font-weight: bold;
+        }
+
+        .action-btn {
+            background: #00cc66;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: 0.2s;
+        }
+
+        .action-btn:hover {
+            background: #00ff7f;
+            transform: translateY(-2px);
+        }
+
+        /* Pantun Box */
+        .pantun-box {
+            background: #fdf6e2;
+            border-left: 5px solid #ffaa00;
+            padding: 10px;
+            margin: 15px 0;
+            font-style: italic;
+            border-radius: 8px;
+            color: #555;
+        }
+
+        /* Animasi */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🚀 MISI AGEN BIJAK: KAMERA PINTAR!</h1>
+    <p class="subtitle">Selesaikan 4 Misi Hebat untuk Selamatkan Rumah Kita! 🏠✨</p>
+
+    <div class="map-container">
+        <div class="grid-missions">
+            <!-- Misi 1 -->
+            <div class="mission-card" onclick="openMission(1)">
+                <span class="badge">TAHAP 1</span>
+                <div class="emoji">🔍</div>
+                <div class="mission-title">Imbas Kawasan</div>
+            </div>
+
+            <!-- Misi 2 -->
+            <div class="mission-card" onclick="openMission(2)">
+                <span class="badge">TAHAP 2</span>
+                <div class="emoji">📝</div>
+                <div class="mission-title">Kod Rahsia Pantun</div>
+            </div>
+
+            <!-- Misi 3 -->
+            <div class="mission-card" onclick="openMission(3)">
+                <span class="badge">TAHAP 3</span>
+                <div class="emoji">🧠</div>
+                <div class="mission-title">Bilik Kawalan Emosi</div>
+            </div>
+
+            <!-- Misi 4 -->
+            <div class="mission-card" onclick="openMission(4)">
+                <span class="badge">TAHAP 4</span>
+                <div class="emoji">🏆</div>
+                <div class="mission-title">Pertahanan Akhir</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Popup Box -->
+    <div id="missionModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Tajuk Misi</h2>
+            <div id="modalContent">Kandungan misi di sini...</div>
+            <button class="action-btn" onclick="completeMission()">Mula Misi! 🎮</button>
+        </div>
+    </div>
+
+    <script>
+        const missions = {
+            1: {
+                title: "🔍 TAHAP 1: Imbas Kawasan (Penyoalan)",
+                content: `
+                    <p><strong>Misi Agen:</strong> Jawab soalan penyiasatan di bawah bersama rakan kumpulan!</p>
+                    <p style="font-size: 1.1rem; color: #ff007f;"><strong>"Di manakah kawasan terbaik untuk kita letakkan Kamera Pintar?"</strong></p>
+                    <p><em>(Petunjuk: Tempat yang selalu pencuri cuba masuk!)</em></p>
+                `,
+                link: "https://wordwall.net/resource/116273411/" // Sila gantikan dengan pautan aktiviti Wordwall anda jika ada
+            },
+            2: {
+                title: "📝 TAHAP 2: Kod Rahsia (Peta i-Think)",
+                content: `
+                    <div class="pantun-box">
+                        "Pencuri takut hendak menghampiri,<br>
+                        Rumah selamat dengan kamera pintar."
+                    </div>
+                    <p><strong>Misi Agen:</strong> Berdasarkan pembayang pantun di atas, mari lengkapkan <strong>Peta Buih Digital</strong> tentang fungsi kamera pintar!</p>
+                `,
+                link: "https://padlet.com/gipgp250702061/my-luminous-sandbox-6hydrr7ms5tazlzx" // Sila gantikan dengan pautan Padlet anda jika ada
+            },
+            3: {
+                title: "🧠 TAHAP 3: Kawalan Emosi (Topi Pemikiran)",
+                content: `
+                    <p><strong>Misi Agen:</strong> Luahkan perasaan anda menggunakan warna topi kesayangan!</p>
+                    <p>🔴 <strong>Topi Merah (Perasaan):</strong> Apakah perasaan kamu apabila ada kamera pintar di rumah?</p>
+                    <p>🟡 <strong>Topi Kuning (Kebaikan):</strong> Apakah perkara baik yang kamera ini boleh lakukan?</p>
+                `,
+                link: "https://www.menti.com/alfirdscvar1" // Sila gantikan dengan pautan Mentimeter anda jika ada
+            },
+            4: {
+                title: "🏆 TAHAP 4: Pertahanan Akhir (Kuiz)",
+                content: `
+                    <p><strong>Misi Akhir:</strong> Aktifkan perisai keselamatan rumah dengan menjawab kuiz pantas ini!</p>
+                    <p>Sediakan gajet anda untuk cabaran ini! ⚡</p>
+                `,
+                link: "https://create.kahoot.it/solo?quizId=5bd89dfc-2c22-428a-bdb7-e741ee1adea1&gameMode=nano" // Sila gantikan dengan pautan Quizizz/Kahoot anda jika ada
+            }
+        };
+
+        let currentActiveLink = "";
+
+        function openMission(id) {
+            const modal = document.getElementById("missionModal");
+            const title = document.getElementById("modalTitle");
+            const content = document.getElementById("modalContent");
+            
+            title.innerHTML = missions[id].title;
+            content.innerHTML = missions[id].content;
+            currentActiveLink = missions[id].link;
+
+            modal.style.display = "flex";
+        }
+
+        function closeModal() {
+            document.getElementById("missionModal").style.display = "none";
+        }
+
+        function completeMission() {
+            // Membuka pautan teknologi digital luar (Wordwall/Padlet/etc) di tab baharu
+            window.open(currentActiveLink, '_blank');
+            closeModal();
+        }
+
+        // Tutup modal jika klik di luar kawasan putih
+        window.onclick = function(event) {
+            const modal = document.getElementById("missionModal");
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
